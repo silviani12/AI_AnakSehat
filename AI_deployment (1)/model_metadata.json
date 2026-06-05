@@ -1,0 +1,46 @@
+{
+  "model_name": "AnakSehat_DNDF",
+  "version": "5.0.0",
+  "model_type": "Deep Neural Decision Forest",
+  "note": "GCI HAZ WAZ BAZ WHR dihapus - data leakage. Hanya 5 raw features.",
+  "features": [
+    "umur_bulan",
+    "tinggi_cm",
+    "berat_kg",
+    "jenis_kelamin_enc",
+    "wasting_enc"
+  ],
+  "num_features": 5,
+  "output_cls_classes": [
+    "Normal",
+    "Stunted",
+    "Severely Stunted"
+  ],
+  "output_cls_map": {
+    "Normal": 0,
+    "Stunted": 1,
+    "Severely Stunted": 2
+  },
+  "architecture": {
+    "num_trees": 20,
+    "tree_depth": 5,
+    "num_leaves": 32
+  },
+  "custom_components": {
+    "custom_layer_1": "NeuralDecisionTree (soft routing, learnable leaf distributions)",
+    "custom_layer_2": "NeuralDecisionForest (ensemble of N trees)",
+    "custom_loss": "FocalLoss (gamma=1.0, weighted classes)",
+    "custom_callback": "MetricThresholdCallback (acc >= 0.95)",
+    "training_loop": "tf.GradientTape (full custom loop)"
+  },
+  "hyperparams_best": {
+    "num_trees": 20,
+    "tree_depth": 5,
+    "learning_rate": 0.0005,
+    "batch_size": 256
+  },
+  "eval_test": {
+    "accuracy_pct": 94.87,
+    "pass_acc": true
+  }
+}
